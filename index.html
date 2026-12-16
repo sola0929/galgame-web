@@ -186,7 +186,16 @@
   <canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex=-1></canvas>
   <div id="overlayDiv"></div>
 
-  <img id="presplash" src="web-presplash.jpg">
+  <style>
+  #presplash { background: linear-gradient(135deg, #fffaf5, #fce6ed); }
+  #presplash ~ #statusDiv {
+    background: transparent; top: 50%; transform: translateY(-50%);
+    width: min(68vw, 320px); min-width: 0; text-align: center;
+  }
+  #presplash ~ #statusDiv #statusTextDiv { color: #70545e; }
+  #presplash ~ #statusDiv #statusProgress { accent-color: #cf6385; margin-top: 12px; height: 8px; }
+</style>
+<div id="presplash"></div>
 
   <div id="ContextContainer">
     <a id="ContextButton">&#8801;</a><br />
