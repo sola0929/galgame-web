@@ -187,6 +187,11 @@
   <div id="overlayDiv"></div>
 
   <style>
+  /* Send the first touch directly to SDL, including small finger movements. */
+  @media (any-pointer: coarse) {
+    #overlayDiv { pointer-events: none; }
+    #canvas { touch-action: none; user-select: none; }
+  }
   #presplash { background: linear-gradient(135deg, #fffaf5, #fce6ed); }
   #presplash ~ #statusDiv {
     background: transparent; top: 50%; transform: translateY(-50%);
@@ -196,6 +201,12 @@
   #presplash ~ #statusDiv #statusProgress { accent-color: #cf6385; margin-top: 12px; height: 8px; }
 </style>
 <div id="presplash"></div>
+<script>
+  const gameSurface = document.getElementById('canvas');
+  gameSurface.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch') gameSurface.focus({preventScroll: true});
+  }, {capture: true});
+</script>
 
   <div id="ContextContainer">
     <a id="ContextButton">&#8801;</a><br />
